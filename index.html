@@ -53,7 +53,7 @@ section{background:radial-gradient(ellipse at 65% 28%,#14466355,transparent 50%)
 <footer>Схема · Положение и размеры условны</footer>
 </section>
 <aside><input type="search" placeholder="Поиск по атласу" aria-label="Поиск по атласу"><small id="note"></small><select id="scope" aria-label="Раздел"><option>Весь атлас</option><option>Персонажи</option><option>Объекты</option></select><article aria-live="polite"></article><div id="list"></div></aside></main>
-<script>
+<script src="network.js"></script><script>
 const period=document.querySelector("#period")
 for(let i=1;i<=7;i++)period.add(new Option("Начало книги "+i,i))
 const n=Number(new URLSearchParams(location.search).get("book"))
@@ -65,6 +65,7 @@ script.onload=()=>{const app=document.createElement("script");app.src="app.js";d
 document.body.append(script)
 </script>
 </html>
+
 
 
 

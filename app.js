@@ -18,7 +18,9 @@ const markers=items.filter(i=>i.x!=null).map(i=>{
  if(i.type==="Спутник")button.className="node body"
  if(i.type==="Поселение")button.className="node station"
  if(i.type==="Пространство")button.className="node zone"
- if(i.id==="gate"||system)button.className="node gate"
+ if(i.id==="gate")button.className="node gate"
+ if(system)button.className="node system "+i.id
+ if(i.id==="central"||i.id==="ark"||i.id==="roci")button.classList.add(i.id)
  if(i.missing)button.className="node missing"
  button.setAttribute("aria-label",i.name)
  if(i.lost)button.className='node lost'
@@ -33,6 +35,7 @@ function draw(){
  const {x,y,k}=camera,w=sky.clientWidth,h=sky.clientHeight
  const cx=w/2-x*k,cy=h/2-y*k
  let svg=stars.map(([a,b,r])=>'<circle fill="#c7eaff" opacity=".45" cx="'+a*w+'" cy="'+b*h+'" r="'+r+'"/>').join('')
+ if(mode==="network")svg+=networkLayer(cx,cy,k)
  const labels=[]
  for(const {i,button} of markers){
   button.hidden=(i.map||"network")!==mode||i.lost&&!$("#lost").checked
@@ -43,25 +46,27 @@ function draw(){
    const r=Math.hypot(i.x,i.y/.7)*k
    svg+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.7}" fill="none" stroke="#456883" opacity=".48"/>`
   }
-  const u=cx+i.x*k,v=cy+i.y*k
+  const u=cx+i.x*k,v=cy+(i.id==="hub"?-119:i.y)*k
   const radius=i.name.length*3.9+6
-  const overlaps=labels.some(l=>Math.abs(l.x-u)<l.r+radius&&Math.abs(l.y-v)<45)
+  const overlaps=labels.some(l=>Math.abs(l.x-u)<l.r+radius&&Math.abs(l.y-v)<(mode==="network"?Math.min(44,65*k):45))
   button.classList.toggle("compact",overlaps)
   if(!overlaps)labels.push({x:u,y:v,r:radius})
   button.style.left=u+'px'
   button.style.top=v+'px'
   button.classList.toggle('active',selected===i)
-  if(i.type==='Система') svg+='<line stroke="#446780" stroke-dasharray="4 5" x1="'+cx+'" y1="'+cy+'" x2="'+u+'" y2="'+v+'"/>'
+
  }
  lines.innerHTML=svg
 }
 function home(){
+ sky.classList.toggle("network",mode==="network")
+ $("footer").textContent=mode==="network"?"Схема · Положение и размеры условны"+(find("free")?" · ⇢ Курс на Фрихолд":""):"Схема · Положение и размеры условны"
  $("#network").hidden=!find("hub")
  if(find("hub"))$("#network").textContent="Сеть Колец"
  for(const id of ["solar","network"])$("#"+id).classList.toggle("active",mode===id)
  $("#lost").parentElement.hidden=!items.some(i=>i.lost&&i.map===mode)
  cancelAnimationFrame(frame)
- camera={x:0,y:0,k:Math.max(.18,Math.min((sky.clientWidth-144)/860,(sky.clientHeight-195)/580,2))}
+ camera={x:0,y:0,k:Math.max(.18,Math.min((sky.clientWidth-(mode==="network"?88:144))/(mode==="network"?900:860),(sky.clientHeight-195)/(mode==="network"?700:580),2))}
  draw()
 }
 function screenCard(i){
@@ -108,6 +113,7 @@ function select(i,focus=true){
   link.onclick=()=>select(j)
  }
  if(!focus){draw();return}
+ if(i.id==="hub"){input.value="";catalog();home();return}
  input.value=''
  catalog()
  $('aside').scrollTop=0
@@ -188,7 +194,7 @@ function switchView(id){
  mode=id
  input.value=""
  home()
- select(find(mode==="solar"?"sun":"central"),false)
+ select(find(mode==="solar"?"sun":"hub"),false)
  catalog()
 }
 $("#solar").onclick=()=>switchView("solar")
@@ -205,6 +211,8 @@ $("#lost").onchange=()=>{
 }
 $("#note").textContent=world.book?(world.book===1?"Исходная обстановка. Без событий первой книги.":"До пролога · Данные по конец книги "+(world.book-1)+". Места персонажей могут измениться."):"Книга 7 · Прочитаны пролог и главы 1–2"
 switchView(mode)
+
+
 
 
 
