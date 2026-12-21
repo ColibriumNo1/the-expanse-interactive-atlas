@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Пространство · Атлас</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#050b15;color:#eef7ff;font:15px system-ui}
+header,nav,footer{display:flex;align-items:center;gap:10px;padding:14px 3%;background:#091321}
+header{height:72px;border-bottom:1px solid #23344a;justify-content:space-between}
+b{letter-spacing:3px}small,footer{color:#8faac2;font-size:12px}
+em{color:#70ebdc;font-style:normal}
+main{display:grid;grid-template-columns:1fr 310px;height:calc(100dvh - 72px)}
+section{position:relative;overflow:hidden;background:radial-gradient(ellipse at 40% 45%,#122c41,transparent 68%)}
+#sky{position:absolute;inset:0;touch-action:none;cursor:grab;user-select:none}
+svg{width:100%;height:100%;position:absolute;pointer-events:none}
+button,input{font:inherit;color:inherit;border:1px solid #2a4259;background:#101f30;border-radius:7px;padding:9px 12px;cursor:pointer}
+button:hover,button.active{color:#79ffeb;border-color:#56bdbb;background:#103539}
+.node,.node:hover,.node.active{position:absolute;transform:translate(-50%,-19px);white-space:nowrap;background:transparent;border:0;text-shadow:0 1px 4px black;font-weight:600}
+.node:before{content:"";display:block;margin:0 auto 9px;width:16px;height:16px;border:2px solid var(--c);border-radius:50%;box-shadow:0 0 14px var(--c),inset 0 0 7px var(--c)}
+.station:before{border-radius:2px;transform:rotate(45deg)}
+.ship:before{clip-path:polygon(0 100%,100% 0,70% 100%,45% 75%);background:var(--c)}
+.active:before{outline:1px solid white;outline-offset:5px}
+nav,footer,h1{position:absolute;background:transparent;margin:0}
+h1{top:18px;left:3%;font-size:19px;pointer-events:none}
+nav{bottom:30px}footer{bottom:0;padding-block:8px}
+aside{background:#091321;padding:20px;overflow:auto;border-left:1px solid #23344a}
+input,aside button{width:100%;text-align:left;margin-bottom:6px}
+input{cursor:text;padding:13px}
+article{line-height:1.55;margin:18px 0;border-bottom:1px solid #26394e;padding-bottom:16px}
+h2{margin:5px 0}aside button small{float:right;margin-top:3px}
+@media(max-width:760px){main{display:block}section{height:60dvh}aside{padding:14px}b{font-size:12px}header{font-size:13px}.node{font-size:12px}footer{font-size:10px}}
+
+select{background:#102238;border:1px solid #32516b;color:#d5edff;padding:9px;border-radius:7px;font:inherit}
+#scope{width:100%;margin-bottom:12px}
+#list button{border:0;background:transparent;border-radius:0;border-bottom:1px solid #203042;margin:0;font-size:14px}
+#list button:hover{background:#163048}
+h1{pointer-events:auto;font-size:14px}
+nav{font-size:14px;align-items:center}
+label{font-size:12px;color:#bbcddd}
+input[type=checkbox]{padding:0;accent-color:#69dfd5}
+section{background:radial-gradient(ellipse at 65% 28%,#14466355,transparent 50%),radial-gradient(ellipse at 25% 70%,#43316655,transparent 55%),#040913}
+.node:before{background:#071523;box-shadow:0 0 0 5px #79def611,0 0 22px var(--c),inset 0 0 6px var(--c)}
+.body:before{background:radial-gradient(circle at 30% 25%,white,var(--c) 30%,#081322 80%);border:none;width:20px;height:20px}
+.sun:before{width:32px;height:32px;margin-top:-6px;box-shadow:0 0 22px orange,0 0 65px #ff8b25}
+.lost:before{content:"×";color:#ff857e;line-height:14px;border:1px dashed;box-shadow:none}
+.lost{color:#ffa69f}
+@media(max-width:520px){header,select{font-size:12px}b{letter-spacing:1px}nav{gap:4px}nav button{padding:8px}section{min-height:430px}.node{padding-inline:3px}}
+</style><link rel="stylesheet" href="map.css">
+<header><b><em>◎</em> ПРОСТРАНСТВО</b><select aria-label="Период" id="period"><option value="0">Книга 7 · После главы 2</option></select></header>
+<main><section><div id="sky"><svg id="lines"></svg></div>
+<h1><button id="network" hidden></button> <button id="solar">Солнечная система</button></h1>
+<nav><label><input type="checkbox" checked id="lost"> Уничтоженные</label><button id="minus" aria-label="Отдалить">−</button><button id="plus" aria-label="Приблизить">+</button><button id="reset">Общий вид</button><button id="full" aria-label="Полный экран">⛶</button></nav>
+<footer>Схема · Положение и размеры условны</footer>
+</section>
+<aside><input type="search" placeholder="Поиск по атласу" aria-label="Поиск по атласу"><small id="note"></small><select id="scope" aria-label="Раздел"><option>Весь атлас</option><option>Персонажи</option><option>Объекты</option></select><article aria-live="polite"></article><div id="list"></div></aside></main>
+<script>
+const period=document.querySelector("#period")
+for(let i=1;i<=7;i++)period.add(new Option("Начало книги "+i,i))
+const n=Number(new URLSearchParams(location.search).get("book"))
+period.value=n>=1&&n<=7&&Number.isInteger(n)?n:0
+period.onchange=()=>location.search="?book="+period.value
+const script=document.createElement("script")
+script.src=+period.value?"start-"+period.value+".js":"world.js"
+script.onload=()=>{const app=document.createElement("script");app.src="app.js";document.body.append(app)}
+document.body.append(script)
+</script>
+</html>
+
+
+
+

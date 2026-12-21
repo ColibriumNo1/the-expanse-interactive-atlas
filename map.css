@@ -1,0 +1,22 @@
+.node.gate:before{width:var(--ring,68px);height:var(--ring,68px);margin-top:calc(10px - var(--ring,68px)/2);margin-bottom:0;border:none;background:transparent url(ring.svg) center/contain no-repeat;box-shadow:none;outline:none;filter:drop-shadow(0 0 6px #1786c780)}
+.gate:hover:before,.gate.active:before{filter:drop-shadow(0 0 9px #2ac5ff)}
+.node.ship:before{clip-path:polygon(50% 0,65% 16%,70% 49%,91% 80%,72% 80%,70% 96%,30% 96%,28% 80%,9% 80%,30% 49%,35% 16%);background:linear-gradient(90deg,#667790,#edf3ff 40%,#7784a5 55%,#273455);transform:rotate(38deg);border:0;height:25px;margin-top:-3px;box-shadow:inset 0 -4px #66ddff}
+.node.station:before{border:2px solid #ebc886;border-radius:50%;background:linear-gradient(transparent 42%,#fff4d9 42% 58%,transparent 58%),linear-gradient(90deg,transparent 42%,#ffce7b 42% 58%,transparent 58%),#29251e;transform:rotate(25deg);box-shadow:0 0 9px #fc9e3455}
+.node.zone:before{border:1px dotted #74e4ff;background:#124367;box-shadow:0 0 0 5px #56bcff33,0 0 20px #49caff}
+.node.missing:before{content:"?";color:#ffce7b;line-height:16px;border:1px dashed;clip-path:none;transform:none;background:#16111c;box-shadow:none}
+.node.active{z-index:1}
+.node.compact:not(:hover,:focus,.active){font-size:0}
+#ringArt{display:block;width:100%;height:165px;background:radial-gradient(ellipse,#0e2848,#040b14);border-radius:8px}
+article small{display:block;margin:6px 0}
+#note{display:block;padding:6px 0 12px;line-height:1.5}
+@media(min-width:980px){main{grid-template-columns:1fr 356px}}
+article{margin-top:4px}
+article p{font-size:14px;line-height:1.55;margin:10px 0}
+.screen{border:1px solid #264356;border-radius:10px;overflow:hidden;margin:14px 0;background:#081422;padding-bottom:0}
+.screen summary{color:#85e6e1;cursor:pointer;padding:10px 14px;font-weight:600}
+.screen img{width:100%;height:245px;object-fit:contain;background:radial-gradient(ellipse,#1a364d,#030911);display:block;margin-bottom:8px}
+.screen strong,.screen small,.screen a{display:block;margin:4px 14px}
+.screen a{font-size:12px;color:#8ecbe5;margin-bottom:12px}
+#list .profile{display:grid;grid-template-columns:38px 1fr;align-items:center;column-gap:10px;padding:11px 3px;font-weight:600}
+.profile span{grid-row:1/3;display:grid;place-items:center;border-radius:50%;background:#133146;color:#82e1dc;height:38px;font:13px monospace}
+.profile small{grid-column:2;font-weight:400}
