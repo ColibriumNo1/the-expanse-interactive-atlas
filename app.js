@@ -104,6 +104,10 @@ function select(i,focus=true){
  add(article,"p",i.text)
  if(i.more)add(article,"p",i.more)
  add(article,'small',i.source||'Восстание Персеполиса · '+(i.chapter?'Глава '+i.chapter:'Пролог'))
+ if(i.detail){
+  add(article,"h3",i.detail.title)
+  for(const paragraph of i.detail.paragraphs)add(article,"p",paragraph)
+ }
  if(i.screen)screenCard(i)
  if(i.id==="sol")add(article,"button","Открыть систему →").onclick=()=>$("#solar").click()
  if(i.id==="gate")add(article,"button","Перейти в сеть →").onclick=()=>$("#network").click()
@@ -132,7 +136,7 @@ function catalog(){
  const list=$('#list'),q=input.value.trim().toLowerCase()
  list.replaceChildren()
  article.hidden=!!q
- const matches=items.filter(i=>(!i.lost||$("#lost").checked)&&(!$("#scope").selectedIndex||($("#scope").selectedIndex===1)===(i.type==="Персонаж"))&&[i.name,i.type,i.role,i.text,i.more,i.screen?.actor,find(i.at)?.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase().includes(q))-Number(a.name.toLowerCase().includes(q)))
+ const matches=items.filter(i=>(!i.lost||$("#lost").checked)&&(!$("#scope").selectedIndex||($("#scope").selectedIndex===1)===(i.type==="Персонаж"))&&[i.name,i.type,i.role,i.text,i.more,i.detail?.title,...(i.detail?.paragraphs||[]),i.screen?.actor,find(i.at)?.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase().includes(q))-Number(a.name.toLowerCase().includes(q)))
  for(const i of matches){
   const b=add(list,'button',i.name)
   if(i.role){
@@ -211,6 +215,7 @@ $("#lost").onchange=()=>{
 }
 $("#note").textContent=world.book?(world.book===1?"Исходная обстановка. Без событий первой книги.":"До пролога · Данные по конец книги "+(world.book-1)+". Места персонажей могут измениться."):"Книга 7 · Прочитаны пролог и главы 1–2"
 switchView(mode)
+
 
 
 

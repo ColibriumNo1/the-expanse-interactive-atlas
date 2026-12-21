@@ -45,7 +45,7 @@ section{background:radial-gradient(ellipse at 65% 28%,#14466355,transparent 50%)
 .lost:before{content:"×";color:#ff857e;line-height:14px;border:1px dashed;box-shadow:none}
 .lost{color:#ffa69f}
 @media(max-width:520px){header,select{font-size:12px}b{letter-spacing:1px}nav{gap:4px}nav button{padding:8px}section{min-height:430px}.node{padding-inline:3px}}
-</style><link rel="stylesheet" href="map.css?v=c631f0a9021e">
+</style><link rel="stylesheet" href="map.css?v=d39e39dc509e">
 <header><b><em>◎</em> ПРОСТРАНСТВО</b><select aria-label="Период" id="period"><option value="0">Книга 7 · После главы 2</option></select></header>
 <main><section><div id="sky"><svg id="lines"></svg></div>
 <h1><button id="network" hidden></button> <button id="solar">Солнечная система</button></h1>
@@ -53,8 +53,8 @@ section{background:radial-gradient(ellipse at 65% 28%,#14466355,transparent 50%)
 <footer>Схема · Положение и размеры условны</footer>
 </section>
 <aside><input type="search" placeholder="Поиск по атласу" aria-label="Поиск по атласу"><small id="note"></small><select id="scope" aria-label="Раздел"><option>Весь атлас</option><option>Персонажи</option><option>Объекты</option></select><article aria-live="polite"></article><div id="list"></div></aside></main>
-<script src="network.js?v=c631f0a9021e"></script><script>
-const release="?v=c631f0a9021e"
+<script src="network.js?v=d39e39dc509e"></script><script>
+const release="?v=d39e39dc509e"
 const period=document.querySelector("#period")
 for(let i=1;i<=7;i++)period.add(new Option("Начало книги "+i,i))
 const n=Number(new URLSearchParams(location.search).get("book"))
