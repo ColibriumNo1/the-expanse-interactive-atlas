@@ -24,11 +24,13 @@ const markers=items.filter(i=>i.x!=null).map(i=>{
  if(i.missing)button.className="node missing"
  button.setAttribute("aria-label",i.name)
  if(i.id==="roci"&&i.at==="ark")button.classList.add("returning")
+ if(i.color)planetStyle(button,i)
  if(i.lost)button.className='node lost'
  button.style.setProperty('--c',({sun:'#ffbc54',mars:'#ff7858',earth:'#3ec3ff',ceres:'#aca8a0'})[i.id]||button.style.getPropertyValue('--c'))
  button.onclick=e=>{if(!e.detail||!moved) select(i)}
  return {i,button}
 })
+markers.sort((a,b)=>Number(!!b.i.color)-Number(!!a.i.color))
 let seed=59
 const random=()=> (seed=seed*16807%2147483647)/2147483647
 const stars=Array.from({length:370},()=>[random(),random(),random()])
@@ -57,19 +59,18 @@ function draw(){
  const cx=w/2-x*k,cy=h/2-y*k
  let svg=stars.map(([a,b,r])=>'<circle fill="#c7eaff" opacity=".45" cx="'+a*w+'" cy="'+b*h+'" r="'+r+'"/>').join('')
  if(mode==="network")svg+=networkLayer(cx,cy,k)
+ else svg+=solarLayer(cx,cy,k)
  const labels=[]
  for(const {i,button} of markers){
-  button.hidden=(!$("#fleet").checked&&i.type==="Корабль")||(i.map||"network")!==mode||i.lost&&!$("#lost").checked
+  const minor=mode==="solar"&&!i.color&&i.id!=="sun"&&i.id!=="gate"&&i!==selected
+  button.hidden=(minor&&k<.42)||(!$("#fleet").checked&&i.type==="Корабль")||(i.map||"network")!==mode||i.lost&&!$("#lost").checked
   if(button.hidden)continue
 
   button.style.setProperty("--ring",Math.min(124,Math.max(32,k*72))+"px")
-  if(mode==="solar"&&["earth","mars","ceres"].includes(i.id)){
-   const r=Math.hypot(i.x,i.y/.7)*k
-   svg+=`<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${r*.7}" fill="none" stroke="#456883" opacity=".48"/>`
-  }
+  if(i.color)button.style.setProperty("--size",Math.max(14,Math.min(96,(17+Math.sqrt(i.diameter)/10)*Math.pow(k,.55)))+"px")
   const u=cx+i.x*k,v=cy+(i.id==="hub"?-119:i.y)*k
   const radius=i.name.length*3.9+6
-  const overlaps=labels.some(l=>Math.abs(l.x-u)<l.r+radius&&Math.abs(l.y-v)<(mode==="network"?Math.min(44,65*k):45))
+  const overlaps=(minor&&k<.8)||labels.some(l=>Math.abs(l.x-u)<l.r+radius&&Math.abs(l.y-v)<(mode==="network"?Math.min(44,65*k):45))
   button.classList.toggle("compact",overlaps||!$("#names").checked)
   if(!overlaps)labels.push({x:u,y:v,r:radius})
   button.style.left=u+'px'
@@ -89,11 +90,11 @@ function home(){
  for(const id of ["solar","network"])$("#"+id).classList.toggle("active",mode===id)
  $("#lost").parentElement.hidden=!items.some(i=>i.lost&&i.map===mode)
  cancelAnimationFrame(frame)
- camera={x:0,y:0,k:baseScale=Math.max(.18,Math.min((sky.clientWidth-(mode==="network"?88:144))/(mode==="network"?900:860),(sky.clientHeight-195)/(mode==="network"?700:580),2))}
+ camera={x:0,y:0,k:baseScale=Math.max(.18,Math.min((sky.clientWidth-(mode==="network"?88:96))/(mode==="network"?900:1010),(sky.clientHeight-195)/(mode==="network"?700:730),2))}
  draw()
 }
-function screenCard(i){
- const panel=add(article,'details','')
+function screenCard(i,host=article){
+ const panel=add(host,'details','')
  panel.className='screen'
  add(panel,'summary','В сериале')
  const cast=i.screen
@@ -124,6 +125,8 @@ function select(i,focus=true){
  article.replaceChildren()
  add(article,"em",i.lost?"Уничтожен · "+i.type:i.missing?"Пропала · "+i.type:i.role||i.type)
  add(article,'h2',i.name)
+ add(article,'a','Читать статью →').href=entryLink(i)
+ if(i.color)planetStyle(add(article,'div',''),i)
  if(i.type==="Корабль"||i.id==="ark"){
   const link=add(article,"a","")
   link.href=shipImage(i)
@@ -263,3 +266,5 @@ $("#lost").onchange=()=>{
 }
 $("#note").textContent=world.book?(world.book===1?"Исходная обстановка. Без событий первой книги.":"До пролога · Данные по конец книги "+(world.book-1)+". Места персонажей могут измениться."):"Книга 7 · Прочитаны пролог и главы 1–"+world.progress.chapter
 switchView(mode)
+if(location.hash==="#solar")switchView("solar")
+else if(location.hash)route()

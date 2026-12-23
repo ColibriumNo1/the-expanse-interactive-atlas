@@ -45,16 +45,16 @@ section{background:radial-gradient(ellipse at 65% 28%,#14466355,transparent 50%)
 .lost:before{content:"×";color:#ff857e;line-height:14px;border:1px dashed;box-shadow:none}
 .lost{color:#ffa69f}
 @media(max-width:520px){header,select{font-size:12px}b{letter-spacing:1px}nav{gap:4px}nav button{padding:8px}section{min-height:430px}.node{padding-inline:3px}}
-</style><link rel="stylesheet" href="map.css?v=6452ed9013e8">
-<header><b><em>◎</em> ПРОСТРАНСТВО <span>АТЛАС / 2.0</span></b><select aria-label="Период" id="period"><option value="0">Книга 7 · После главы 9</option><option value="72">Книга 7 · После главы 2</option></select></header>
+</style><link rel="stylesheet" href="map.css?v=66b96884e4ae">
+<header><b><em>◎</em> ПРОСТРАНСТВО <span>АТЛАС / 2.0</span></b><a class="ency" href="#entry/index">Энциклопедия</a><select aria-label="Период" id="period"><option value="0">Книга 7 · После главы 9</option><option value="72">Книга 7 · После главы 2</option></select></header>
 <main><section><div id="sky"><svg id="lines"></svg></div>
 <h1><button id="network" hidden></button> <button id="solar">Солнечная система</button></h1>
 <details id="layers"><summary>☷ Слои</summary><label><input type="checkbox" checked id="lost"> Уничтоженные</label><label><input id="fleet" type="checkbox" checked> Корабли</label><label><input id="names" type="checkbox" checked> Названия</label><div id="legend"></div></details><nav><button id="minus" aria-label="Отдалить">−</button><output id="scale"></output><button id="plus" aria-label="Приблизить">+</button><button id="reset">Общий вид</button><button id="full" aria-label="Полный экран">⛶</button></nav>
 <footer>Схема · Положение и размеры условны</footer>
 </section>
 <aside><div id="tools"><button id="handle" aria-expanded="false">⌃ Открыть панель</button><div id="tabs"></div><input type="search" placeholder="Поиск по атласу" aria-label="Поиск по атласу"><small id="note"></small><select hidden id="scope" aria-label="Раздел"><option>Весь атлас</option><option>Персонажи</option><option>Объекты</option><option>Корабли · Галерея</option></select></div><article aria-live="polite"></article><div id="list"></div></aside></main>
-<script src="network.js?v=6452ed9013e8"></script><script>
-const release="?v=6452ed9013e8"
+<div id="reader" hidden></div><script src="planets.js?v=66b96884e4ae"></script><script src="reader.js?v=66b96884e4ae"></script><script src="network.js?v=66b96884e4ae"></script><script>
+const release="?v=66b96884e4ae"
 const period=document.querySelector("#period")
 for(let i=1;i<=7;i++)period.add(new Option("Начало книги "+i,i))
 const n=Number(new URLSearchParams(location.search).get("book"))

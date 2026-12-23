@@ -100,3 +100,36 @@ article h2{font-size:26px;line-height:1.25;margin:8px 0 16px}
  aside:not(.open){height:38px}
  section{height:calc(100% - 38px)}
 }
+[hidden]{display:none!important}
+a{color:#7ce6df;text-decoration:none}
+a:hover{text-decoration:underline}
+.ency,article>a{font-size:14px;display:inline-block;margin-bottom:8px}
+.ency{margin:0}
+.node.planet:before,div.planet{
+ width:var(--size);height:var(--size);border-radius:50%;border:0;
+ background:var(--globe) center/contain no-repeat;box-shadow:0 0 16px color-mix(in srgb,var(--tint) 35%,transparent)
+}
+.node.planet:before{margin-top:calc(10px - var(--size)/2)}
+div.planet{position:relative;--size:148px;margin:26px auto}
+.planet.saturn:after{content:"";position:absolute;left:50%;top:19px;width:calc(var(--size)*1.8);height:calc(var(--size)*.38);border:calc(var(--size)*.09) solid #d6bd93b8;border-top-color:transparent;border-radius:50%;transform:translate(-50%,-50%) rotate(-24deg)}
+div.planet.saturn:after{top:50%}
+#reader{height:calc(100dvh - 64px);overflow:auto;background:radial-gradient(ellipse at 75% 0,#12304a,transparent 58%),#060e19}
+.readerBar{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;background:#0a1828ef;padding:16px 6%;border-bottom:1px solid #264259}
+.paper{max-width:980px;margin:auto;padding:40px 5% 90px;display:flow-root}
+.paper h2{font-size:clamp(28px,4vw,48px);margin:8px 0 26px}
+.paper h3{margin:30px 0 8px;color:#aae4ed;font-size:21px}
+.paper p{font-size:18px;line-height:1.75;color:#d4e3ef}
+.paper a{display:block;padding:12px 0;border-bottom:1px solid #233d54}
+.facts{float:right;width:36%;padding:20px;margin:0 0 28px 36px;background:#0d1d2e;border:1px solid #2b485d;border-radius:16px}
+.facts img{width:100%}
+.facts small,.facts strong{display:block;margin:10px 0}
+.facts p,.facts a{font-size:14px;line-height:1.45}
+.facts button{margin-top:12px;width:100%}
+.paper .screen{clear:both}
+@media(max-width:760px){.facts{float:none;width:100%;margin:0}.paper{padding-top:20px}#reader{height:calc(100dvh - 54px)}header{gap:4px}header b{font-size:0}header em{font-size:20px}.ency{font-size:13px}}
+@media(max-width:760px){
+ #sky:not(.network) .node{font-size:10px}
+ #sky:not(.network) .sun:before{width:20px;height:20px;margin-top:0}
+}
+#sky:not(.network) .compact:not(:hover,:focus,.active){font-size:0}
+#sky:not(.network) .planet:before{margin-bottom:5px}
