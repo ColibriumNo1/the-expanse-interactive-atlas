@@ -17,8 +17,10 @@ function networkLayer(cx,cy,k){
  }
  if(find('free')){
   const target=find('free')
-  layer+=`<path d="M198 104 Q245 90 270 103 T${target.x-10} ${target.y-10}" fill="none" stroke="#ffc16d" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrival)"/>`
+  if(find("roci").at==="ark")layer+=`<path d="M${target.x} ${target.y} Q270 103 198 104 Q100 85 18 112" fill="none" stroke="#ffc16d" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrival)"/>`
+  else layer+=`<path d="M198 104 Q245 90 270 103 T${target.x-10} ${target.y-10}" fill="none" stroke="#ffc16d" stroke-width="2.5" stroke-dasharray="8 6" marker-end="url(#arrival)"/>`
  }
  return layer+'</g>'
 }
+
 

@@ -23,6 +23,7 @@ const markers=items.filter(i=>i.x!=null).map(i=>{
  if(i.id==="central"||i.id==="ark"||i.id==="roci")button.classList.add(i.id)
  if(i.missing)button.className="node missing"
  button.setAttribute("aria-label",i.name)
+ if(i.id==="roci"&&i.at==="ark")button.classList.add("returning")
  if(i.lost)button.className='node lost'
  button.style.setProperty('--c',({sun:'#ffbc54',mars:'#ff7858',earth:'#3ec3ff',ceres:'#aca8a0'})[i.id]||button.style.getPropertyValue('--c'))
  button.onclick=e=>{if(!e.detail||!moved) select(i)}
@@ -60,7 +61,7 @@ function draw(){
 }
 function home(){
  sky.classList.toggle("network",mode==="network")
- $("footer").textContent=mode==="network"?"Схема · Положение и размеры условны"+(find("free")?" · ⇢ Курс на Фрихолд":""):"Схема · Положение и размеры условны"
+ $("footer").textContent=mode==="network"?"Схема · Положение и размеры условны"+(find("free")?" · ⇢ Курс на "+find(find("roci").at).name.replace("Медина","Медину"):""):"Схема · Положение и размеры условны"
  $("#network").hidden=!find("hub")
  if(find("hub"))$("#network").textContent="Сеть Колец"
  for(const id of ["solar","network"])$("#"+id).classList.toggle("active",mode===id)
@@ -95,6 +96,14 @@ function select(i,focus=true){
  article.replaceChildren()
  add(article,"em",i.lost?"Уничтожен · "+i.type:i.missing?"Пропала · "+i.type:i.role||i.type)
  add(article,'h2',i.name)
+ if(i.type==="Корабль"||i.id==="ark"){
+  const link=add(article,"a","")
+  link.href=shipImage(i)
+  link.target="_blank";link.rel="noopener"
+  const image=add(link,"img","")
+  image.src=link.href;image.alt=i.name+" · увеличить иллюстрацию";image.className="shipArt"
+  add(article,"small","Художественная реконструкция · Без единого масштаба")
+ }
  if(i.id==="gate"||i.type==="Система"){
   const art=add(article,"img","")
   art.id="ringArt";art.src="ring.svg";art.alt="Кольцо · условный вид"
@@ -132,13 +141,19 @@ function select(i,focus=true){
  }
  frame=requestAnimationFrame(step)
 }
+function shipImage(i){return "ships/"+(i.id==="ark"?i.name:i.id)+".svg"}
 function catalog(){
  const list=$('#list'),q=input.value.trim().toLowerCase()
  list.replaceChildren()
  article.hidden=!!q
- const matches=items.filter(i=>(!i.lost||$("#lost").checked)&&(!$("#scope").selectedIndex||($("#scope").selectedIndex===1)===(i.type==="Персонаж"))&&[i.name,i.type,i.role,i.text,i.more,i.detail?.title,...(i.detail?.paragraphs||[]),i.screen?.actor,find(i.at)?.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase().includes(q))-Number(a.name.toLowerCase().includes(q)))
+ const section=$("#scope").selectedIndex
+ const matches=items.filter(i=>(!i.lost||$("#lost").checked)&&(section===3?i.type==="Корабль"||i.id==="ark":!section||(section===1)===(i.type==="Персонаж"))&&[i.name,i.type,i.role,i.text,i.more,i.detail?.title,...(i.detail?.paragraphs||[]),i.screen?.actor,find(i.at)?.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase().includes(q))-Number(a.name.toLowerCase().includes(q)))
  for(const i of matches){
   const b=add(list,'button',i.name)
+  if(section===3){
+   const img=document.createElement("img")
+   img.src=shipImage(i);img.alt="";img.className="shipArt";b.prepend(img)
+  }
   if(i.role){
    b.className='profile'
    const badge=document.createElement('span')
@@ -206,15 +221,17 @@ $("#network").onclick=()=>switchView("network")
 $("#scope").onchange=()=>{
  input.value=""
  catalog()
- if($("#scope").selectedIndex===1)article.hidden=true
+ if([1,3].includes($("#scope").selectedIndex))article.hidden=true
 }
 $("#lost").onchange=()=>{
  if(selected.lost)switchView(mode)
  draw()
  catalog()
 }
-$("#note").textContent=world.book?(world.book===1?"Исходная обстановка. Без событий первой книги.":"До пролога · Данные по конец книги "+(world.book-1)+". Места персонажей могут измениться."):"Книга 7 · Прочитаны пролог и главы 1–2"
+$("#note").textContent=world.book?(world.book===1?"Исходная обстановка. Без событий первой книги.":"До пролога · Данные по конец книги "+(world.book-1)+". Места персонажей могут измениться."):"Книга 7 · Прочитаны пролог и главы 1–"+world.progress.chapter
 switchView(mode)
+
+
 
 
 
