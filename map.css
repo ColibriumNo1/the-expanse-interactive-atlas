@@ -133,3 +133,5 @@ div.planet.saturn:after{top:50%}
 }
 #sky:not(.network) .compact:not(:hover,:focus,.active){font-size:0}
 #sky:not(.network) .planet:before{margin-bottom:5px}
+.paper .chronicle{border-left:2px solid #326072;padding:0 0 1px 18px;margin:20px 0}.paper .chronicle small{color:#7edbd6;letter-spacing:.04em}.paper .chronicle p{margin-top:7px}
+.node.body.luna:before{width:15px;height:15px;margin-top:2.5px;background:radial-gradient(circle at 34% 30%,#919398 0 8%,transparent 10%),radial-gradient(circle at 56% 61%,#75797f 0 10%,transparent 13%),radial-gradient(circle at 25% 27%,#eeebe4,#a4a8b0 40%,#333944 68%,#080f16);box-shadow:0 0 6px #cbd6da55}

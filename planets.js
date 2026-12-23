@@ -48,6 +48,12 @@ function planetStyle(el,i){
 function solarLayer(cx,cy,k){
  let svg=`<g transform="translate(${cx} ${cy}) scale(${k} ${k*.71})">`
  for(const i of items.filter(i=>i.orbit))svg+='<circle r="'+i.orbit+'" stroke="'+(i===selected?i.color:'#2b4a63')+'" stroke-width="'+.85/k+'" fill="none"/>'
+ for(const i of items.filter(i=>i.localOrbit&&(!i.lost||$("#lost").checked))){
+  const parent=find(i.parent)
+  const bright=selected===i||selected===parent
+  if(k<1.15&&selected!==i)continue
+  svg+='<circle cx="'+parent.x+'" cy="'+parent.y/.71+'" r="'+i.localOrbit+'" stroke="'+(bright?'#5595aa':'#39576c')+'" stroke-dasharray="'+3/k+' '+4/k+'" stroke-width="'+1/k+'" fill="none"/>'
+ }
  for(let n=0;n<550;n++){
   const a=n*2.39996,r=246+16*Math.sin(n*147)+7*Math.cos(n*16)
   svg+='<circle cx="'+r*Math.cos(a)+'" cy="'+r*Math.sin(a)+'" r="'+(.6+n%3*.38)+'" fill="#b5c2d2" opacity=".38"/>'

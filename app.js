@@ -15,7 +15,7 @@ const markers=items.filter(i=>i.x!=null).map(i=>{
  button.className='node '+(system?'':station?'station':'ship')
  button.style.setProperty('--c',system?'#66e6fa':station?'#ffc379':'#bc9aff')
  if(i.id==='sun'||i.type.includes('планета')||i.type==='Планета'||i.type==='Астероид')button.className='node body '+i.id
- if(i.type==="Спутник")button.className="node body"
+ if(i.type==="Спутник")button.className="node body "+i.id
  if(i.type==="Поселение")button.className="node station"
  if(i.type==="Пространство")button.className="node zone"
  if(i.id==="gate")button.className="node gate"
@@ -63,7 +63,7 @@ function draw(){
  const labels=[]
  for(const {i,button} of markers){
   const minor=mode==="solar"&&!i.color&&i.id!=="sun"&&i.id!=="gate"&&i!==selected
-  button.hidden=(minor&&k<.42)||(!$("#fleet").checked&&i.type==="Корабль")||(i.map||"network")!==mode||i.lost&&!$("#lost").checked
+  button.hidden=(minor&&k<(i.localOrbit ? 1.15 : .42))||(!$("#fleet").checked&&i.type==="Корабль")||(i.map||"network")!==mode||i.lost&&!$("#lost").checked
   if(button.hidden)continue
 
   button.style.setProperty("--ring",Math.min(124,Math.max(32,k*72))+"px")
@@ -151,7 +151,7 @@ function select(i,focus=true){
  if(i.screen)screenCard(i)
  if(i.id==="sol")add(article,"button","Открыть систему →").onclick=()=>$("#solar").click()
  if(i.id==="gate")add(article,"button","Перейти в сеть →").onclick=()=>$("#network").click()
- for(const j of items.filter(j=>j.id===i.at||j.at===i.id)){
+ for(const j of items.filter(j=>j.id===i.at||j.at===i.id||j.parent===i.id||j.id===i.parent)){
   const link=add(article,'button','↗ '+j.name)
   link.style.marginTop='10px'
   link.onclick=()=>select(j)
@@ -162,7 +162,8 @@ function select(i,focus=true){
  catalog()
  $('aside').scrollTop=0
  cancelAnimationFrame(frame)
- const start=performance.now(), from=camera, to={x:selected.x,y:selected.y,k:Math.max(camera.k,1.15)}
+ const start=performance.now(), from=camera, to={x:selected.x,y:selected.y,k:Math.max(camera.k,selected.localOrbit||selected.orbit ? 2.4 : 1.15)}
+ if(selected.localOrbit||selected.orbit){camera=to;draw();return}
  function step(t){
   const p=1-Math.pow(1-Math.min(1,Math.max(0,t-start)/380),3)
   camera={}

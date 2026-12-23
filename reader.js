@@ -50,6 +50,15 @@ function route(){
   add(page,'h3',i.detail.title)
   for(const p of i.detail.paragraphs)add(page,'p',p)
   add(page,'small',i.source||'Восстание Персеполиса · '+(i.chapter?'Глава '+i.chapter:'Пролог'))
+  if(i.history?.length){
+   add(page,'h3','История и роль в событиях')
+   for(const event of i.history){
+    const block=add(page,'section','')
+    block.className='chronicle'
+    add(block,'small',event.source)
+    add(block,'p',event.text)
+   }
+  }
   if(i.screen)screenCard(i,page)
   const refs=items.filter(j=>j!==i&&[i.at,i.parent].includes(j.id)||j!==i&&(j.at===i.id||j.parent===i.id||i.at&&i.at===j.at))
   const related=refs.length?refs:items.filter(j=>j!==i&&(j.type===i.type||i.map&&i.map===j.map)).slice(0,6)
