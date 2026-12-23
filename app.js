@@ -32,14 +32,34 @@ const markers=items.filter(i=>i.x!=null).map(i=>{
 let seed=59
 const random=()=> (seed=seed*16807%2147483647)/2147483647
 const stars=Array.from({length:370},()=>[random(),random(),random()])
+let baseScale=1
+const drawer=$('aside')
+function expand(open){
+ drawer.classList.toggle('open',open)
+ $('#handle').textContent=open?'⌄ Вернуться к карте':'⌃ Открыть панель'
+ $('#handle').setAttribute('aria-expanded',String(open))
+}
+$('#handle').onclick=()=>expand(!drawer.classList.contains('open'))
+input.onfocus=()=>expand(true)
+const tabs=['Все','Герои','Объекты','Корабли'].map((name,index)=>{
+ const button=add($('#tabs'),'button',name)
+ button.onclick=()=>{
+  $('#scope').selectedIndex=index
+  $('#scope').onchange()
+  expand(true)
+  drawer.scrollTop=0
+ }
+ return button
+})
 function draw(){
  const {x,y,k}=camera,w=sky.clientWidth,h=sky.clientHeight
+ $("#scale").value=Math.round(k/baseScale*100)+"%"
  const cx=w/2-x*k,cy=h/2-y*k
  let svg=stars.map(([a,b,r])=>'<circle fill="#c7eaff" opacity=".45" cx="'+a*w+'" cy="'+b*h+'" r="'+r+'"/>').join('')
  if(mode==="network")svg+=networkLayer(cx,cy,k)
  const labels=[]
  for(const {i,button} of markers){
-  button.hidden=(i.map||"network")!==mode||i.lost&&!$("#lost").checked
+  button.hidden=(!$("#fleet").checked&&i.type==="Корабль")||(i.map||"network")!==mode||i.lost&&!$("#lost").checked
   if(button.hidden)continue
 
   button.style.setProperty("--ring",Math.min(124,Math.max(32,k*72))+"px")
@@ -50,7 +70,7 @@ function draw(){
   const u=cx+i.x*k,v=cy+(i.id==="hub"?-119:i.y)*k
   const radius=i.name.length*3.9+6
   const overlaps=labels.some(l=>Math.abs(l.x-u)<l.r+radius&&Math.abs(l.y-v)<(mode==="network"?Math.min(44,65*k):45))
-  button.classList.toggle("compact",overlaps)
+  button.classList.toggle("compact",overlaps||!$("#names").checked)
   if(!overlaps)labels.push({x:u,y:v,r:radius})
   button.style.left=u+'px'
   button.style.top=v+'px'
@@ -60,6 +80,8 @@ function draw(){
  lines.innerHTML=svg
 }
 function home(){
+ $("#legend").textContent=mode==="network"?"◯ Врата · ● Система · ◇ Станция":"● Небесное тело · ⊕ Станция"
+ $("#legend").textContent+=" · ▲ Корабль"+(items.some(i=>i.lost)?" · × Уничтожен":"")
  sky.classList.toggle("network",mode==="network")
  $("footer").textContent=mode==="network"?"Схема · Положение и размеры условны"+(find("free")?" · ⇢ Курс на "+find(find("roci").at).name.replace("Медина","Медину"):""):"Схема · Положение и размеры условны"
  $("#network").hidden=!find("hub")
@@ -67,7 +89,7 @@ function home(){
  for(const id of ["solar","network"])$("#"+id).classList.toggle("active",mode===id)
  $("#lost").parentElement.hidden=!items.some(i=>i.lost&&i.map===mode)
  cancelAnimationFrame(frame)
- camera={x:0,y:0,k:Math.max(.18,Math.min((sky.clientWidth-(mode==="network"?88:144))/(mode==="network"?900:860),(sky.clientHeight-195)/(mode==="network"?700:580),2))}
+ camera={x:0,y:0,k:baseScale=Math.max(.18,Math.min((sky.clientWidth-(mode==="network"?88:144))/(mode==="network"?900:860),(sky.clientHeight-195)/(mode==="network"?700:580),2))}
  draw()
 }
 function screenCard(i){
@@ -91,6 +113,12 @@ function screenCard(i){
 }
 function select(i,focus=true){
  selected=i.x==null?find(i.at):i
+ if(focus){
+  expand(true)
+  drawer.scrollTop=0
+  $("#layers").open=false
+  if(selected.type==="Корабль")$("#fleet").checked=true
+ }
  const destination=selected.map||"network"
  if(destination!==mode){mode=destination;home()}
  article.replaceChildren()
@@ -147,6 +175,7 @@ function catalog(){
  list.replaceChildren()
  article.hidden=!!q
  const section=$("#scope").selectedIndex
+ tabs.forEach((b,j)=>b.setAttribute("aria-pressed",String(j===section)))
  const matches=items.filter(i=>(!i.lost||$("#lost").checked)&&(section===3?i.type==="Корабль"||i.id==="ark":!section||(section===1)===(i.type==="Персонаж"))&&[i.name,i.type,i.role,i.text,i.more,i.detail?.title,...(i.detail?.paragraphs||[]),i.screen?.actor,find(i.at)?.name].join(' ').toLowerCase().includes(q)).sort((a,b)=>Number(b.name.toLowerCase().includes(q))-Number(a.name.toLowerCase().includes(q)))
  for(const i of matches){
   const b=add(list,'button',i.name)
@@ -210,6 +239,9 @@ $('#full').onclick=()=>document.fullscreenElement?document.exitFullscreen():docu
 if(!document.fullscreenEnabled)$('#full').hidden=true
 window.onresize=home
 function switchView(id){
+ expand(false)
+ drawer.scrollTop=0
+ $("#scope").selectedIndex=0
  mode=id
  input.value=""
  home()
@@ -221,8 +253,9 @@ $("#network").onclick=()=>switchView("network")
 $("#scope").onchange=()=>{
  input.value=""
  catalog()
- if([1,3].includes($("#scope").selectedIndex))article.hidden=true
+ article.hidden=true
 }
+$("#fleet").onchange=$("#names").onchange=draw
 $("#lost").onchange=()=>{
  if(selected.lost)switchView(mode)
  draw()
@@ -230,15 +263,3 @@ $("#lost").onchange=()=>{
 }
 $("#note").textContent=world.book?(world.book===1?"Исходная обстановка. Без событий первой книги.":"До пролога · Данные по конец книги "+(world.book-1)+". Места персонажей могут измениться."):"Книга 7 · Прочитаны пролог и главы 1–"+world.progress.chapter
 switchView(mode)
-
-
-
-
-
-
-
-
-
-
-
-

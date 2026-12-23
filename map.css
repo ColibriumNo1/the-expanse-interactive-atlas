@@ -38,3 +38,65 @@ article small{font-size:13px}
 aside{scrollbar-color:#37556b #091321}
 .shipArt{width:100%;display:block;border:1px solid #34516a;border-radius:10px;cursor:zoom-in;margin:12px 0 6px}.network .roci.returning:before{transform:rotate(-67deg)}
 
+/* Atlas 2.0 */
+:root{color-scheme:dark;--aqua:#73eddb;--line:#243d50}
+body{overflow:hidden}
+header{height:64px;background:#070f1c;padding:0 24px}
+header span{font:12px monospace;color:#86a8bc;letter-spacing:2px;margin-left:14px}
+header em{font-size:22px;vertical-align:middle}
+main{height:calc(100dvh - 64px)}
+section{background:radial-gradient(ellipse at 68% 28%,#15334e66,transparent 55%),radial-gradient(ellipse at 12% 70%,#32244d55,transparent 60%),#030913}
+#sky{background-image:linear-gradient(#6398b109 1px,transparent 1px),linear-gradient(90deg,#6398b109 1px,transparent 1px);background-size:64px 64px}
+#sky:active{cursor:grabbing}
+h1,nav,#layers{z-index:3;background:#081626ed;border:1px solid var(--line);border-radius:11px;padding:4px;box-shadow:0 8px 26px #0003}
+h1{top:16px;left:16px}
+h1 button,nav button,#tabs button{border:0;background:transparent;color:#aec4d6;font-size:14px}
+h1 button.active,#tabs button[aria-pressed=true]{color:var(--aqua);background:#143940}
+nav{bottom:38px;left:16px;gap:1px}
+#scale{font:13px monospace;color:var(--aqua);min-width:45px;text-align:center}
+#layers{position:absolute;top:16px;right:16px;font-size:14px;z-index:5}
+summary{cursor:pointer}
+#layers summary{padding:9px;list-style:none}
+#layers[open]{width:212px}
+#layers label:not([hidden]){display:flex;align-items:center;padding:8px;gap:8px;font-size:14px}
+#legend{border-top:1px solid var(--line);margin:8px;padding-top:10px;font-size:13px;color:#99cfdf;line-height:1.9}
+footer{padding:7px 16px}
+aside{padding:0 20px 30px;background:linear-gradient(155deg,#102439,#081320 55%);overscroll-behavior:contain}
+#tools{position:sticky;top:0;background:#0d1d2f;z-index:4;padding:14px 18px 4px;margin:0 -20px 16px;border-bottom:1px solid var(--line)}
+#tabs{display:flex;gap:2px;margin-bottom:12px}
+#tabs button{flex:1;text-align:center;padding:9px 5px;margin:0;font-size:13px}
+#tabs button:hover,nav button:hover,h1 button:hover{background:#1b344c}
+input[type=search]{background:#071423;border-color:#294255}
+article em{font:12px monospace;text-transform:uppercase;letter-spacing:1.8px}
+article h2{font-size:26px;line-height:1.25;margin:8px 0 16px}
+#handle{display:none}
+@media(prefers-reduced-motion:no-preference){
+ .halo{animation:light 3.8s ease-in-out infinite alternate}
+ .course{animation:trail 1.6s linear infinite}
+ @keyframes light{to{stroke-opacity:.55;stroke-width:11}}
+ @keyframes trail{to{stroke-dashoffset:-28}}
+}
+@media(max-width:760px){
+ header{height:54px;padding:0 9px}
+ header span{display:none}
+ header b{font-size:11px;letter-spacing:1px}
+ #period{max-width:51vw;padding:8px 4px;font-size:12px}
+ main{position:relative;height:calc(100dvh - 54px)}
+ section{height:calc(100% - 146px);min-height:0}
+ aside{position:absolute;bottom:0;left:0;right:0;height:146px;z-index:10;border-radius:20px 20px 0 0;border-top:1px solid #416075;box-shadow:0 -10px 38px #0005;overflow:hidden}
+ aside.open{height:86%;overflow:auto}
+ #tools{padding:2px 12px 4px}
+ #handle{display:block;text-align:center;background:none;border:0;color:#9be0e6;font-size:13px;margin:0}
+ #tabs{margin-bottom:5px}
+ #note{display:none}
+ h1,#layers{top:6px;padding:2px}
+ h1{left:6px}
+ #layers{right:6px}
+ h1 button,#layers summary{font-size:12px;padding:8px 6px}
+ nav{left:6px;bottom:28px;padding:1px}
+ footer{padding:6px;font-size:10px}
+}
+@media(max-height:510px) and (max-width:760px){
+ aside:not(.open){height:38px}
+ section{height:calc(100% - 38px)}
+}
